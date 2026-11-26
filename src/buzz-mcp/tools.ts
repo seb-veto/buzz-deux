@@ -216,7 +216,7 @@ export const TOOLS: readonly Tool[] = [
   ),
   tool(
     "team_update",
-    "Submit an unsaved draft of a new name or instructions for one of your owner's teams, for them to review. team is its id or exact name. Members never change this way. Nothing changes until they save it.",
+    "Change the name or instructions of one of your owner's teams. team is its id or exact name. Members never change this way. The change saves right away (saved: true); if saving fails it stays as a draft for your owner to review (saved: false). Every saved change appears in the team's Previous versions.",
     { team: str, name: str, instructions: str },
     ["team"],
   ),

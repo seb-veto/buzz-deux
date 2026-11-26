@@ -757,7 +757,7 @@ export type RunnerHost = {
   updateTeam(
     agent: Agent,
     input: TeamUpdateInput,
-  ): Promise<Readonly<{ requestId: string; saved: false }>>;
+  ): Promise<Readonly<{ requestId: string; saved: boolean }>>;
   /** This device's plugins as the agent's handle offers them. */
   plugins?(agent: Agent): AgentHandle["plugins"];
   /** Wakes the agent in another of its conversations, as its own handoff. */

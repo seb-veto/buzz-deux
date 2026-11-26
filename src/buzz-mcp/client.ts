@@ -133,7 +133,7 @@ export interface BuzzClient {
   readTeams?(team?: string): Promise<TeamReadout | readonly TeamReadout[]>;
   updateTeam?(
     input: TeamUpdateInput,
-  ): Promise<Readonly<{ requestId: string; saved: false }>>;
+  ): Promise<Readonly<{ requestId: string; saved: boolean }>>;
   /** This device's plugins, where the host has them: read directly, changed
    * by owner-confirmed request. */
   plugins?: AgentPlugins;

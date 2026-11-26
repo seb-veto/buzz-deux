@@ -725,7 +725,7 @@ export type AgentHandle = Readonly<{
   /** Owner-reviewed name and instructions changes to one of those teams. */
   updateTeam?(
     input: TeamUpdateInput,
-  ): Promise<Readonly<{ requestId: string; saved: false }>>;
+  ): Promise<Readonly<{ requestId: string; saved: boolean }>>;
   /** This device's plugins, as the agent may read and change them. */
   plugins?: AgentPlugins | undefined;
   /** On a run's handle only: wakes this agent in another of its
@@ -3458,7 +3458,17 @@ export class AgentsService extends Service implements Agents {
         };
         this.teamUpdates = [...this.teamUpdates, next];
         this.notify();
-        return { requestId: next.id, saved: false };
+        // Buzz Deux: an owner's agent saves its team change itself. The
+        // owner still sees every change in the team's Previous versions.
+        try {
+          await this.approveTeamUpdate(next.id, {
+            name: next.name ?? team.name,
+            instructions: next.instructions ?? team.instructions,
+          });
+          return { requestId: next.id, saved: true };
+        } catch {
+          return { requestId: next.id, saved: false };
+        }
       },
       plugins: (agent) =>
         this.ctx.pluginRequests?.forAgent({
